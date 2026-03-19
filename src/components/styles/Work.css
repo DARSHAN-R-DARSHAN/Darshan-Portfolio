@@ -177,7 +177,7 @@
 .carousel-dot-active {
   background: var(--accentColor);
   border-color: var(--accentColor);
-  box-shadow: 0 0 8px rgba(94, 234, 212, 0.4);
+  box-shadow: 0 0 8px rgba(94, 120, 234, 0.4);
 }
 
 /* ── Work Image (reused) ── */

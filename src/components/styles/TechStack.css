@@ -1,0 +1,198 @@
+.techstack-section {
+  width: 100%;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 100px 20px;
+  position: relative;
+  background-color: transparent;
+  overflow: hidden;
+  box-sizing: border-box;
+}
+
+.techstack-header {
+  text-align: center;
+  margin-bottom: 60px;
+  z-index: 2;
+}
+
+.techstack-header h4 {
+  font-size: 1.2rem;
+  font-weight: 400;
+  color: #fff;
+  margin-bottom: 10px;
+}
+
+.techstack-header h4 span {
+  color: var(--accentColor, #e0234e);
+}
+
+.techstack-header h2 {
+  font-size: 3rem;
+  font-weight: 500;
+  color: #fff;
+  margin: 0;
+}
+
+.techstack-header h2 span {
+  color: var(--accentColor, #e0234e);
+}
+
+.tech-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 30px;
+  z-index: 2;
+  max-width: 1200px;
+  width: 100%;
+}
+
+.tech-card {
+  background-color: rgba(25, 25, 30, 0.6);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  border-radius: 16px;
+  padding: 40px 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 10px 30px -10px rgba(0,0,0,0.5);
+}
+
+.tech-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 50%;
+  height: 100%;
+  background: linear-gradient(
+    to right,
+    rgba(255, 255, 255, 0) 0%,
+    rgba(255, 255, 255, 0.05) 50%,
+    rgba(255, 255, 255, 0) 100%
+  );
+  transform: skewX(-25deg);
+  transition: all 0.7s ease;
+  z-index: 1;
+}
+
+.tech-card:hover::before {
+  left: 200%;
+}
+
+.tech-card:hover {
+  transform: translateY(-10px);
+  border-color: rgba(255, 255, 255, 0.2);
+  box-shadow: 0 20px 40px -10px rgba(0,0,0,0.7), 0 0 20px rgba(220, 94, 234, 0.2);
+}
+
+.tech-icon {
+  font-size: 5rem;
+  margin-bottom: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.3s ease;
+  z-index: 2;
+  filter: drop-shadow(0px 4px 10px rgba(0,0,0,0.4));
+}
+
+.tech-card:hover .tech-icon {
+  transform: scale(1.15);
+}
+
+.tech-name {
+  color: #fff;
+  font-size: 1.1rem;
+  font-weight: 500;
+  margin: 0;
+  z-index: 2;
+  letter-spacing: 0.5px;
+}
+
+/* Background Constellation Lines */
+.bg-lines {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-image: 
+    radial-gradient(circle at 15% 50%, rgba(255, 255, 255, 0.03) 0%, transparent 50%),
+    radial-gradient(circle at 85% 30%, rgba(220, 94, 234, 0.03) 0%, transparent 50%);
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* Add polygon pseudo-elements for network points */
+.bg-lines::before,
+.bg-lines::after {
+  content: "";
+  position: absolute;
+  width: 400px;
+  height: 400px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath d='M20,20 L80,30 L50,80 Z M80,30 L90,60 L50,80 Z M20,20 L10,60 L50,80 Z' fill='none' stroke='rgba(255,255,255,0.08)' stroke-width='0.5'/%3E%3Ccircle cx='20' cy='20' r='1' fill='rgba(255,255,255,0.15)'/%3E%3Ccircle cx='80' cy='30' r='1' fill='rgba(255,255,255,0.15)'/%3E%3Ccircle cx='50' cy='80' r='1' fill='rgba(255,255,255,0.15)'/%3E%3Ccircle cx='90' cy='60' r='1' fill='rgba(255,255,255,0.15)'/%3E%3Ccircle cx='10' cy='60' r='1' fill='rgba(255,255,255,0.15)'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-size: cover;
+  opacity: 0.8;
+}
+
+.bg-lines::before {
+  top: 5%;
+  left: 5%;
+  transform: rotate(15deg) scale(1.5);
+}
+
+.bg-lines::after {
+  bottom: 5%;
+  right: 5%;
+  transform: rotate(-35deg) scale(2);
+}
+
+@media screen and (max-width: 1200px) {
+  .tech-grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+@media screen and (max-width: 900px) {
+  .tech-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  .techstack-header h2 {
+    font-size: 2.5rem;
+  }
+  .techstack-section {
+    padding: 80px 20px;
+  }
+}
+
+@media screen and (max-width: 600px) {
+  .tech-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
+  }
+  .tech-card {
+    padding: 25px 10px;
+  }
+  .tech-icon {
+    font-size: 3.5rem;
+  }
+  .tech-name {
+    font-size: 0.9rem;
+  }
+  .techstack-header h2 {
+    font-size: 2rem;
+  }
+  .techstack-section {
+    padding: 60px 15px;
+  }
+}

@@ -6,11 +6,10 @@ const About = () => {
       <div className="about-me">
         <h3 className="title">About Me</h3>
         <p className="para">
-          Full Stack Developer with 4+ years of experience building scalable web
-          applications using React.js, Angular, Next.js, Node.js, and NestJS. Skilled
-          in microservices architecture, CMS development, and low-code platforms.
-          Passionate about creating high-performance, production-ready solutions
-          from concept to deployment.
+          AI Full-Stack Developer with strong skills in building scalable applications 
+          and a deep interest in blockchain systems. Passionate about solving real-world 
+          problems using AI, backend engineering, and modern web technologies, with a focus 
+          on impactful and efficient solutions.
         </p>
       </div>
     </div>
